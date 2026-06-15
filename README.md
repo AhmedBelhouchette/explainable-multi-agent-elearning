@@ -213,6 +213,21 @@ Runs the LangGraph negotiation graph and prints the FIPA-ACL communication log (
 
 ---
 
+## Deploy (Streamlit Community Cloud)
+
+The dashboard runs on [Streamlit Community Cloud](https://share.streamlit.io) for free:
+
+1. Push this repo to GitHub.
+2. On Streamlit Cloud → **New app** → pick this repo, branch `main`, main file `dashboard/app.py`.
+3. **Advanced settings → Secrets**: paste your Azure credentials in TOML form
+   (see [`.streamlit/secrets.toml.example`](.streamlit/secrets.toml.example)).
+4. Deploy.
+
+The 443 MB OULAD dataset is **not** bundled, so the cloud app automatically falls back to
+**synthetic demo data** (the UI shows a banner). For real metrics, run locally with the OULAD CSVs in `data/oulad/`.
+
+> The deployed agents make real Azure OpenAI calls on each run — set an Azure **spending limit** before sharing the link publicly.
+
 ## Evaluation
 
 The pipeline reports the following (computed live per run — this README intentionally does **not** quote fixed numbers, since they depend on the chosen student and split):

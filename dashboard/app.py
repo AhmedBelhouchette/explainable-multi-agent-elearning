@@ -25,6 +25,18 @@ for _stream in (sys.stdout, sys.stderr):
 # Add parent directory to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+# Credentials: locally the agents read a .env file; on Streamlit Community Cloud
+# they come from st.secrets. Mirror any secrets into the environment so the
+# agents (which use os.getenv) find them in both places.
+try:
+    for _k in ("AZURE_OPENAI_ENDPOINT", "AZURE_OPENAI_API_KEY",
+               "AZURE_OPENAI_CHAT_DEPLOYMENT", "AZURE_OPENAI_EMBEDDING_DEPLOYMENT",
+               "AZURE_OPENAI_API_VERSION", "OPENAI_API_KEY"):
+        if _k in st.secrets and not os.getenv(_k):
+            os.environ[_k] = str(st.secrets[_k])
+except Exception:
+    pass  # no secrets.toml present (normal for local runs)
+
 # Page config
 st.set_page_config(
     page_title="E-Learning MAS Dashboard",
