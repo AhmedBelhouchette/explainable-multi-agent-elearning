@@ -2,8 +2,12 @@
 
 > Six specialized agents turn raw e-learning clickstream data into **personalized, explainable** learning paths — recommending, justifying, and planning instead of returning a single black-box score.
 
+[![Live Demo](https://img.shields.io/badge/▶_Live_Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://explainable-multi-agent-elearning-cqqxhnzwcai9nbjmpsji6z.streamlit.app/)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
+
+**▶️ Live demo:** https://explainable-multi-agent-elearning-cqqxhnzwcai9nbjmpsji6z.streamlit.app/
+*(runs on synthetic demo data — the full OULAD dataset isn't bundled)*
 
 ---
 
