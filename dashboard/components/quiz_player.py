@@ -242,21 +242,21 @@ def render_quiz_interactive(questions: list, quiz_idx: int, state: dict):
             if opt_letter == question_data['correct']:
                 # Correct answer
                 st.markdown(f"""
-                <div style="padding: 0.8rem; border-radius: 8px; border: 2px solid #4CAF50; background-color: #E8F5E9; margin: 0.3rem 0;">
+                <div style="padding: 0.8rem; border-radius: 8px; border: 2px solid #2EC4A6; background-color: #14241d; color: #E6E9EF; margin: 0.3rem 0;">
                     ✅ {opt}
                 </div>
                 """, unsafe_allow_html=True)
             elif opt == selected_answer and not is_correct:
                 # Wrong selection
                 st.markdown(f"""
-                <div style="padding: 0.8rem; border-radius: 8px; border: 2px solid #F44336; background-color: #FFEBEE; margin: 0.3rem 0;">
+                <div style="padding: 0.8rem; border-radius: 8px; border: 2px solid #F2555A; background-color: #2a1618; color: #E6E9EF; margin: 0.3rem 0;">
                     ❌ {opt}
                 </div>
                 """, unsafe_allow_html=True)
             else:
                 # Other options
                 st.markdown(f"""
-                <div style="padding: 0.8rem; border-radius: 8px; border: 1px solid #E0E0E0; margin: 0.3rem 0;">
+                <div style="padding: 0.8rem; border-radius: 8px; border: 1px solid #2A3346; background-color: #171C28; color: #cfd6e6; margin: 0.3rem 0;">
                     {opt}
                 </div>
                 """, unsafe_allow_html=True)

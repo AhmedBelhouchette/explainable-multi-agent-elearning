@@ -13,6 +13,13 @@ import numpy as np
 from pathlib import Path
 from dotenv import load_dotenv
 
+# Force UTF-8 console output: agents log ✓ / ⚠ which crash on Windows cp1252.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from src.agents.profiling_agent import ProfilingAgent, LearnerProfile

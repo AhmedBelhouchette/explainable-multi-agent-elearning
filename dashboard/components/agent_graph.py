@@ -47,13 +47,13 @@ def render_agent_graph(agent_status: dict):
         to_status = agent_status.get(to_agent, 'pending')
         
         if from_status == 'complete' and to_status in ['complete', 'running']:
-            edge_color = '#4CAF50'  # Green - data transferred
+            edge_color = '#2EC4A6'  # Teal - data transferred
             width = 3
         elif from_status == 'running':
-            edge_color = '#FF9800'  # Orange - in progress
+            edge_color = '#FFB74D'  # Amber - in progress
             width = 2
         else:
-            edge_color = '#E0E0E0'  # Gray - pending
+            edge_color = '#3a4253'  # Slate - pending
             width = 1
         
         # Add edge
@@ -88,20 +88,20 @@ def render_agent_graph(agent_status: dict):
     for key, agent in agents.items():
         status = agent_status.get(key, 'pending')
         
-        # Determine node appearance based on status
+        # Determine node appearance based on status (dark-theme palette)
         if status == 'complete':
             node_color = agent['color']
-            border_color = '#4CAF50'
+            border_color = '#2EC4A6'
             symbol = 'circle'
         elif status == 'running':
-            node_color = '#FFF3E0'
-            border_color = '#FF9800'
+            node_color = '#3a3320'
+            border_color = '#FFB74D'
             symbol = 'circle'
         else:
-            node_color = '#F5F5F5'
-            border_color = '#BDBDBD'
+            node_color = '#2A3346'
+            border_color = '#5c6680'
             symbol = 'circle'
-        
+
         fig.add_trace(go.Scatter(
             x=[agent['pos'][0]],
             y=[agent['pos'][1]],
@@ -114,7 +114,7 @@ def render_agent_graph(agent_status: dict):
             ),
             text=f"{agent['icon']}<br>{agent['name'].split()[0]}",
             textposition='middle center',
-            textfont=dict(size=10),
+            textfont=dict(size=10, color='#FFFFFF'),
             hoverinfo='text',
             hovertext=f"{agent['name']}<br>Status: {status.upper()}",
             showlegend=False

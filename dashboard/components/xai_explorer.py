@@ -10,6 +10,13 @@ import plotly.express as px
 import numpy as np
 
 
+def _attr(obj, name, default=None):
+    """Read an attribute from either an object or a dict (no eager default eval)."""
+    if isinstance(obj, dict):
+        return obj.get(name, default)
+    return getattr(obj, name, default)
+
+
 def render_xai_explorer(explanations, profile=None):
     """
     Render interactive XAI exploration panel.
@@ -277,12 +284,12 @@ def render_counterfactual_tab(explanations):
     col1, col2 = st.columns(2)
     
     with col1:
-        original = getattr(cf, 'original_outcome', cf.get('original_outcome', 'Unknown'))
+        original = _attr(cf, 'original_outcome', 'Unknown')
         st.markdown("**Current Outcome:**")
         st.error(f"🔴 {original}")
-    
+
     with col2:
-        desired = getattr(cf, 'desired_outcome', cf.get('desired_outcome', 'Unknown'))
+        desired = _attr(cf, 'desired_outcome', 'Unknown')
         st.markdown("**Target Outcome:**")
         st.success(f"🟢 {desired}")
     
@@ -290,7 +297,7 @@ def render_counterfactual_tab(explanations):
     st.markdown("**Changes Needed:**")
     
     # Get changes
-    changes = getattr(cf, 'changes', cf.get('changes', []))
+    changes = _attr(cf, 'changes', [])
     
     if changes:
         for change in changes:
@@ -313,7 +320,7 @@ def render_counterfactual_tab(explanations):
         st.info("No specific changes identified.")
     
     # Feasibility score
-    feasibility = getattr(cf, 'feasibility_score', cf.get('feasibility_score', 0))
+    feasibility = _attr(cf, 'feasibility_score', 0)
     st.progress(feasibility, text=f"Feasibility: {feasibility:.1%}")
 
 
@@ -330,16 +337,17 @@ def render_natural_explanation(explanations):
     else:
         text = 'No explanation available.'
     
-    # Display in a nice box
+    # Display in a nice box (dark-theme friendly)
     st.markdown(f"""
     <div style="
-        background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+        background: #171C28;
+        border: 1px solid #2A3346;
         padding: 1.5rem;
         border-radius: 10px;
-        border-left: 4px solid #2196F3;
+        border-left: 4px solid #7B8CFF;
         margin: 1rem 0;
     ">
-        <p style="font-size: 1.1rem; line-height: 1.6; margin: 0;">
+        <p style="font-size: 1.05rem; line-height: 1.6; margin: 0; color: #E6E9EF;">
             {text}
         </p>
     </div>

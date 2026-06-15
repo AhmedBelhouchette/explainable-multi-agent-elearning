@@ -110,7 +110,7 @@ def render_learning_path(learning_path):
             arrowcolor=color,
             ax=0,
             ay=-40,
-            font=dict(size=10),
+            font=dict(size=10, color='#E6E9EF'),
             align='center'
         )
     
